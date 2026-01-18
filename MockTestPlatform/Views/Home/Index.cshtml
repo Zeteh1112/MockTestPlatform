@@ -1,0 +1,180 @@
+﻿@model MockTestPlatform.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Hero Section -->
+@* <section class="hero-section py-5 bg-gradient-primary text-white">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-3">India's Most Loved Free Mock Test Platform</h1>
+        <p class="lead mb-4">Mockers offers Mock test and test series for competitive exam in India.</p>
+    </div>
+</section> *@
+
+<!-- Banner Carousel -->
+<section class="banner-section py-4 bg-light">
+    <div class="container">
+        <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="/images/banners/jee-banner.webp" class="d-block w-100" alt="JEE Main">
+                </div>
+                <div class="carousel-item">
+                    <img src="/images/banners/ssc-banner.jpg" class="d-block w-100" alt="SSC MTS">
+                </div>
+                <div class="carousel-item">
+                    <img src="/images/banners/rrb-banner.jpg" class="d-block w-100" alt="RRB ALP">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Exams -->
+<section class="upcoming-exams py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">UPCOMING EXAMS <span class="text-muted">Free Mock Test for Upcoming Exam</span></h2>
+        <div class="row g-4">
+            @foreach (var exam in Model.UpcomingExams)
+            {
+                <div class="col-md-3 col-sm-6">
+                    <a href="@exam.ExamUrl" class="text-decoration-none">
+                        <div class="card exam-card h-100 shadow-sm hover-shadow">
+                            <div class="card-body text-center">
+                                <img src="@exam.IconUrl" alt="@exam.Title" class="exam-icon mb-3" style="height: 60px;">
+                                <h6 class="card-title">@exam.Title</h6>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Exam Categories -->
+<section class="exam-categories py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4">EXAMS <span class="text-muted">Free Mock Test</span></h2>
+
+        <div class="category-tabs mb-4">
+            <div class="row g-3">
+                @foreach (var category in Model.Categories)
+                {
+                    <div class="col-auto">
+                        <button class="btn btn-outline-primary category-btn" data-category="@category.Id">
+                            <img src="@category.IconUrl" alt="@category.Name" height="24" class="me-2">
+                            @category.Name
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="category-exams">
+            @foreach (var category in Model.Categories)
+            {
+                <div class="category-section" data-category-id="@category.Id">
+                    <h4 class="mb-3">
+                        <img src="@category.IconUrl" alt="@category.Name" height="30" class="me-2">
+                        @category.Name
+                    </h4>
+                    <div class="row g-3">
+                        @foreach (var exam in category.Exams)
+                        {
+                            <div class="col-md-3 col-sm-6">
+                                <a href="/exam/@exam.Slug" class="text-decoration-none">
+                                    <div class="card exam-card shadow-sm hover-shadow">
+                                        <div class="card-body text-center">
+                                            <img src="@exam.IconUrl" alt="@exam.Name" class="exam-icon mb-2" style="height: 50px;">
+                                            <p class="mb-0">@exam.Name</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Popular Mock Tests -->
+<section class="popular-tests py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">POPULAR Mock Tests</h2>
+        <div class="row g-4">
+            @foreach (var test in Model.PopularMockTests)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card mock-test-card shadow-sm h-100">
+                        @if (test.IsNew)
+                        {
+                            <div class="badge bg-success position-absolute top-0 start-0 m-2">New</div>
+                        }
+                        @if (test.IsPopular)
+                        {
+                            <div class="badge bg-warning position-absolute top-0 end-0 m-2">Popular</div>
+                        }
+                        <div class="card-body">
+                            <h6 class="card-title">@test.Exam.Name</h6>
+                            <p class="card-text text-muted">@test.Title</p>
+                            <p class="mb-2"><small>@test.Attempts Attempts</small></p>
+                            <ul class="list-unstyled small mb-3">
+                                <li>Questions Count: @test.QuestionsCount</li>
+                                <li>Max Marks: @test.MaxMarks</li>
+                                <li>Time: @test.TimeMinutes minutes</li>
+                            </ul>
+                            <a href="/test-instruction/@test.Id" class="btn btn-primary w-100">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="statistics py-5 bg-primary text-white">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Numbers Speak For Us</h2>
+        <div class="row text-center g-4">
+            <div class="col-md-3">
+                <h2 class="display-4 fw-bold">@((Model.Statistics["MockTestsAttempted"] / 100000).ToString("0.0"))M+</h2>
+                <p>Mock Tests attempted</p>
+            </div>
+            <div class="col-md-3">
+                <h2 class="display-4 fw-bold">@((Model.Statistics["QuestionsAttempted"] / 10000000).ToString("0"))M+</h2>
+                <p>Questions Attempted</p>
+            </div>
+            <div class="col-md-3">
+                <h2 class="display-4 fw-bold">@((Model.Statistics["MonthlyVisitors"] / 100000).ToString("0.0"))M+</h2>
+                <p>Monthly Visitors</p>
+            </div>
+            <div class="col-md-3">
+                <h2 class="display-4 fw-bold">@(Model.Statistics["TotalMockTests"].ToString("N0"))+</h2>
+                <p>Mock Test</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const categoryId = this.dataset.category;
+                document.querySelectorAll('.category-section').forEach(section => {
+                    section.style.display = section.dataset.categoryId === categoryId ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+}
